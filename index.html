@@ -1,0 +1,540 @@
+index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fsociety - Мы исправляем мир</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #0a0a0a;
+            color: #00ff41;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Фоновый шум и эффекты */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 65, 0.03) 0px,
+                rgba(0, 0, 0, 0.5) 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Эффект печатной машинки для мигающего курсора */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: #00ff41;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            border-left: 2px solid #00ff41;
+            border-right: 2px solid #00ff41;
+            background-color: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(2px);
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.2);
+        }
+        
+        /* Шапка с ASCII-артом */
+        .ascii-header {
+            font-size: 12px;
+            line-height: 1.2;
+            white-space: pre;
+            text-align: center;
+            color: #00ff41;
+            text-shadow: 0 0 5px #00ff41;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding: 20px 0;
+            border-top: 1px dashed #00ff41;
+            border-bottom: 1px dashed #00ff41;
+        }
+        
+        /* Навигация */
+        nav {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #00ff41;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 5px 15px;
+            border: 1px solid #00ff41;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a:hover {
+            background-color: #00ff41;
+            color: #0a0a0a;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        
+        .nav-links a::before {
+            content: ">";
+            position: absolute;
+            left: -20px;
+            transition: left 0.3s ease;
+        }
+        
+        .nav-links a:hover::before {
+            left: 5px;
+            color: #0a0a0a;
+        }
+        
+        .nav-links a::after {
+            content: "<";
+            position: absolute;
+            right: -20px;
+            transition: right 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            right: 5px;
+            color: #0a0a0a;
+        }
+        
+        /* Главный контент */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Карточки с контентом */
+        .card {
+            border: 1px solid #00ff41;
+            padding: 25px;
+            background-color: rgba(0, 255, 65, 0.05);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .card::before {
+            content: "//";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #0a0a0a;
+            padding: 0 10px;
+            color: #00ff41;
+            font-size: 1.2em;
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 10px;
+        }
+        
+        /* Матрица символов */
+        .matrix-rain {
+            font-size: 14px;
+            line-height: 1;
+            color: #00ff41;
+            opacity: 0.5;
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Сообщения и коды */
+        .message {
+            background-color: rgba(0, 255, 65, 0.1);
+            border-left: 4px solid #000000;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        /* Список участников */
+        .member-list {
+            list-style: none;
+        }
+        
+        .member-list li {
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(0, 255, 65, 0.3);
+        }
+        
+        .member-list li::before {
+            content: ">";
+            margin-right: 10px;
+            color: #00ff41;
+        }
+        
+        /* Счетчик */
+        .counter {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff41;
+        }
+        
+        /* Терминал */
+        .terminal {
+            background-color: #000;
+            border: 2px solid #00ff41;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .terminal-line {
+            margin: 5px 0;
+            color: #00ff41;
+        }
+        
+        .terminal-prompt::before {
+            content: "$ ";
+            color: #00ff41;
+            font-weight: bold;
+        }
+        
+        .input-line {
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-line span {
+            margin-right: 10px;
+        }
+        
+        .input-line input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1em;
+            flex-grow: 1;
+            outline: none;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #00ff41;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        /* Анимация для матрицы */
+        @keyframes scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+        
+        .scrolling-text {
+            animation: scroll 20s linear infinite;
+        }
+        
+        /* Кнопка входа */
+        .join-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: transparent;
+            color: #00ff41;
+            border: 2px solid #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2em;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        
+        .join-btn:hover {
+            background-color: #00ff41;
+            color: #0a0a0a;
+            box-shadow: 0 0 40px #00ff41;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ASCII Art Header -->
+        <div class="ascii-header">
+            <pre>
+███████╗███████╗ ██████╗  ██████╗██╗███████╗████████╗██╗   ██╗
+██╔════╝██╔════╝██╔═══██╗██╔════╝██║██╔════╝╚══██╔══╝╚██╗ ██╔╝
+█████╗  ███████╗██║   ██║██║     ██║█████╗     ██║    ╚████╔╝ 
+██╔══╝  ╚════██║██║   ██║██║     ██║██╔══╝     ██║     ╚██╔╝  
+██║     ███████║╚██████╔╝╚██████╗██║███████╗   ██║      ██║   
+╚═╝     ╚══════╝ ╚═════╝  ╚═════╝╚═╝╚══════╝   ╚═╝      ╚═╝   
+            </pre>
+            <pre>
+            </pre>
+        </div>
+
+        <!-- Навигация -->
+        <nav>
+            <div class="nav-links">
+                <a href="#about">О НАС</a>
+                <a href="#mission">ЗАДАНИЕ</a>
+                <a href="#members">УЧАСТНИКИ</a>
+                <a href="#contact">КОНТАКТ</a>
+                <a href="#join">ВСТУПИТЬ</a>
+            </div>
+        </nav>
+
+        <!-- Главный контент -->
+        <div class="content">
+            <!-- Левая колонка -->
+            <div class="card" id="about">
+                <div class="card-title">> КТО МЫ</div>
+                <div class="message">
+                    <p>Мы — fsociety. Мы существуем в тени вашего цифрового мира.</p>
+                    <p>Мы — призраки в вашей машине.</p>
+                    <p>Мы здесь, чтобы освободить вас.</p>
+                    <p>Мы — сбежавшие из ада.</p>
+                    <p>Мы — пока что неизвестны.</p>
+                    <p>Мы — скоро будем известными.</p>
+                </div>
+                <div class="matrix-rain">
+                    <div class="scrolling-text">
+                        01001110 01101111 01110100 01101000 01101001 01101110 01100111 00100000 01101001 01110011 00100000 01110010 01100101 01100001 01101100<br>
+                        01000101 01110110 01100101 01110010 01111001 01110100 01101000 01101001 01101110 01100111 00100000 01101001 01110011 00100000 01100011 01101111 01100100 01100101<br>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="card" id="mission">
+                <div class="card-title">> МАНИФЕСТ</div>
+                <p>Мы верим, что долг каждого гражданина — защищать свои права и свободы, а fsociety — защищать права и свободу гражданей. В эпоху цифрового контроля это означает необходимость взлома системы.</p>
+                <p class="glitch" style="margin-top: 20px;">"Исправляя систему, мы исправляем мир. Удаляя систему, мы портим мир."</p>
+                <div class="counter">
+                    > 5.9.16
+                </div>
+            </div>
+
+            <!-- Карточка с участниками -->
+            <div class="card" id="members">
+                <div class="card-title">> АКТИВНЫЕ УЗЛЫ</div>
+                <ul class="member-list">
+                    <li>Mr.Fr9yga [Лидер]</li>
+                    <li>Mr.Sanya [Доступ ограничен]</li>
+                </ul>
+            </div>
+
+            <!-- Карточка с контактом -->
+            <div class="card" id="contact">
+                <div class="card-title">> КАНАЛ СВЯЗИ</div>
+                <p>Для связи используйте защищенные каналы:</p>
+                <div class="message">
+                    <p>Почта: Неизвестно</p>
+                    <p>XMPP: Неизвестно</p>
+                    <p>Ключ PGP: 0xFSOCIETY</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Терминал -->
+        <div class="terminal">
+            <div class="terminal-line">> Инициализация защищенного соединения...</div>
+            <div class="terminal-line">> Установка связи с узлами fsociety...</div>
+            <div class="terminal-line">> Доступ получен. Добро пожаловать в систему.</div>
+            <div class="terminal-line" style="margin-top: 15px;">fsociety@mainframe:~$ <span class="cursor"></span></div>
+            <div class="input-line" style="margin-top: 15px;">
+                <span>></span>
+                <input type="text" placeholder="Введите команду..." id="terminalInput">
+            </div>
+        </div>
+
+        <!-- Кнопка вступления -->
+        <div style="text-align: center;" id="join">
+            <button class="join-btn" onclick="joinFsociety()">
+                [ ВСТУПИТЬ В FSOCIETY ]
+            </button>
+        </div>
+
+        <!-- Футер -->
+        <footer>
+            <p>===========================================</p>
+            <p>fsociety © 2026 - Мы исправляем мир</p>
+            <p>Версия протокола: 0x0DAY</p>
+            <p>===========================================</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">> Доступно только для авторизованных пользователей &lt;</p>
+        </footer>
+    </div>
+
+    <script>
+        // Эффект печатной машинки для заголовка
+        function typeWriter(element, text, i = 0) {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(element, text, i + 1), 50);
+            }
+        }
+
+        // Обработка ввода в терминале
+        document.getElementById('terminalInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const command = this.value.toLowerCase();
+                const terminal = document.querySelector('.terminal');
+                const newLine = document.createElement('div');
+                newLine.className = 'terminal-line';
+                
+                if (command === 'help') {
+                    newLine.innerHTML = '> Доступные команды: help, whoami, ls, status, join';
+                } else if (command === 'whoami') {
+                    newLine.innerHTML = '> Вы — потенциальный член fsociety';
+                } else if (command === 'ls') {
+                    newLine.innerHTML = '> about/  mission/  members/  contact/  join/';
+                } else if (command === 'status') {
+                    newLine.innerHTML = '> Система: ONLINE | Узлов в сети: 4 | Активных операций: 3';
+                } else if (command === 'join') {
+                    newLine.innerHTML = '> Инициирую процесс вступления... Используйте кнопку ниже.';
+                } else if (command === '') {
+                    newLine.innerHTML = '> ';
+                } else {
+                    newLine.innerHTML = '> Команда не распознана. Введите "help" для списка команд.';
+                }
+                
+                terminal.insertBefore(newLine, terminal.lastElementChild);
+                this.value = '';
+                
+                // Скролл вниз
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        });
+
+        // Функция для кнопки вступления
+        function joinFsociety() {
+            alert('Инициирован протокол вступления...\nПроверьте защищенный канал связи.\n\n"Мы ждем вас в тени."');
+            
+            // Создаем эффект глитча
+            document.body.style.animation = 'glitch 0.3s infinite';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 1000);
+            
+            // Добавляем сообщение в терминал
+            const terminal = document.querySelector('.terminal');
+            const joinMessage = document.createElement('div');
+            joinMessage.className = 'terminal-line';
+            joinMessage.innerHTML = '> Запрос на вступление получен. Ожидайте подтверждения...';
+            joinMessage.style.color = '#00ff41';
+            terminal.insertBefore(joinMessage, terminal.lastElementChild);
+        }
+
+        // Эффект случайных символов в фоне
+        setInterval(() => {
+            const matrixDiv = document.querySelector('.matrix-rain .scrolling-text');
+            if (matrixDiv) {
+                const random = Math.random().toString(2).substr(2, 8);
+                matrixDiv.innerHTML += random + ' ';
+            }
+        }, 500);
+
+        // Предупреждение при выходе
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = 'Вы действительно хотите покинуть fsociety?';
+        });
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('%cДобро пожаловать в fsociety', 'color: #00ff41; font-size: 16px; font-weight: bold;');
+            console.log('%cМы следим за вами...', 'color: #00ff41; font-size: 12px;');
+        });
+    </script>
+</body>
+</html>
+<head><!-- Подключение дополнительных стилей -->
+<link rel="stylesheet" href="css/style.css"></head>
