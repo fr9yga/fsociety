@@ -1,0 +1,2 @@
+# fsociety
+fuck society
